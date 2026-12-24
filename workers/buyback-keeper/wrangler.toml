@@ -1,0 +1,11 @@
+name = "meridian-buyback-keeper"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+INK_RPC_URL = "https://rpc-gel.inkonchain.com"
+BUYBACK_ENGINE_ADDRESS = "0x0Aaf8e4D6748D168995EbC7664470251A6F22769"

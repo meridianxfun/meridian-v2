@@ -1,0 +1,811 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #ffffff;
+    color: #0b0d12;
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Inter, system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  html[lang="zh-CN"] .font-serif {
+    font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  html[lang="zh-CN"] .font-mono {
+    font-family: "JetBrains Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html[lang="zh-CN"] em.italic {
+    font-style: normal;
+  }
+}
+
+/* MERIDIAN V2 — Crisp White, Obsidian & Emerald Celestial Banknote System */
+.meridian-guilloche-bg {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 75% 40% at 50% -10%, rgba(16, 185, 129, 0.055), transparent 68%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%230B0D12' stroke-opacity='0.032' stroke-width='0.75'%3E%3Cpath d='M0 130H260M130 0V260' stroke-dasharray='3 5'/%3E%3Ccircle cx='130' cy='130' r='92'/%3E%3Cellipse cx='130' cy='130' rx='46' ry='92'/%3E%3Cellipse cx='130' cy='130' rx='92' ry='36'/%3E%3Ccircle cx='130' cy='130' r='118' stroke-dasharray='1 6'/%3E%3Cpath d='M124 130H136M130 124V136' stroke-opacity='0.06'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 260px 260px;
+}
+
+.banknote-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(11, 13, 18, 0.03), 0 10px 26px -16px rgba(11, 13, 18, 0.1);
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banknote-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(11, 13, 18, 0.05), 0 18px 34px -16px rgba(11, 13, 18, 0.12);
+}
+
+.swiss-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(11, 13, 18, 0.03), 0 8px 24px -12px rgba(11, 13, 18, 0.07);
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swiss-card-hover:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(11, 13, 18, 0.06), 0 20px 36px -14px rgba(11, 13, 18, 0.12);
+}
+
+.swiss-btn-primary {
+  background: #0b0d12;
+  color: #ffffff;
+  border: 1px solid #0b0d12;
+  transition: background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+.swiss-btn-primary:hover {
+  background: #1a1f2e;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -8px rgba(11, 13, 18, 0.38);
+}
+
+.swiss-btn-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Signature MERIDIAN V2 Obsidian Engraved Primary Button with Animated Sheen */
+.banknote-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b0d12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='60' viewBox='0 0 180 60'%3E%3Cg fill='none' stroke='%2310B981' stroke-opacity='0.18' stroke-width='0.8'%3E%3Cellipse cx='30' cy='30' rx='26' ry='12'/%3E%3Cellipse cx='30' cy='30' rx='12' ry='26'/%3E%3Cellipse cx='150' cy='30' rx='26' ry='12'/%3E%3Cellipse cx='150' cy='30' rx='12' ry='26'/%3E%3Cpath d='M0 30H180' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 60px;
+  color: #ffffff;
+  border: 1px solid #0b0d12;
+  box-shadow: inset 0 0 0 1.5px rgba(16, 185, 129, 0.16), 0 4px 14px -6px rgba(11, 13, 18, 0.38);
+  transition: background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+.banknote-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.13) 48%, transparent 72%);
+  transform: translateX(-120%);
+  animation: meridianBtnSheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.banknote-btn-primary:hover {
+  background-color: #161b26;
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1.5px rgba(16, 185, 129, 0.35), 0 10px 22px -8px rgba(11, 13, 18, 0.48);
+}
+
+.banknote-btn-primary:active {
+  transform: translateY(0) scale(0.99);
+}
+
+@keyframes meridianBtnSheen {
+  0%, 62% { transform: translateX(-120%); }
+  100% { transform: translateX(140%); }
+}
+
+@keyframes meridianSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes meridianFloatSoft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes meridianShimmerBar {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes meridianParticleDrift {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.45; }
+  50% { transform: translateY(-4px) translateX(3px); opacity: 0.95; }
+}
+
+.meridian-spin-reverse {
+  animation: meridianSpinReverse 38s linear infinite;
+  transform-origin: center;
+}
+
+.meridian-float-soft {
+  animation: meridianFloatSoft 5.5s ease-in-out infinite;
+}
+
+.meridian-shimmer-bar {
+  background-size: 200% 100%;
+  animation: meridianShimmerBar 4s ease-in-out infinite;
+}
+
+.meridian-particle-drift {
+  animation: meridianParticleDrift 3.6s ease-in-out infinite;
+}
+
+.swiss-btn-emerald {
+  background: #0f5c43;
+  color: #ffffff;
+  transition: background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+.swiss-btn-emerald:hover {
+  background: #0b4734;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -6px rgba(11, 59, 44, 0.48);
+}
+
+/* Living Swiss-minimal animations */
+@keyframes meridianFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes meridianAmbient {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(0, 6px, 0) scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+@keyframes meridianOrbit {
+  0%,
+  100% {
+    rx: 8.5px;
+    opacity: 1;
+  }
+  50% {
+    rx: 13.5px;
+    opacity: 0.78;
+  }
+}
+
+@keyframes meridianPulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.72;
+  }
+}
+
+@keyframes meridianMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes meridianSlowZoom {
+  0%,
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes meridianSpinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes meridianFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes meridianFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+.meridian-page-enter {
+  animation: meridianFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.meridian-ambient {
+  animation: meridianAmbient 9s ease-in-out infinite;
+}
+
+.meridian-orbit-ring {
+  animation: meridianOrbit 6s ease-in-out infinite;
+}
+
+.meridian-pulse-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meridianPulseDot 2.8s ease-in-out infinite;
+}
+
+.meridian-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: meridianMarquee 32s linear infinite;
+}
+
+.meridian-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.meridian-slow-zoom {
+  animation: meridianSlowZoom 22s ease-in-out infinite;
+}
+
+.meridian-spin-slow {
+  transform-origin: center;
+  animation: meridianSpinSlow 42s linear infinite;
+}
+
+.meridian-float-a {
+  animation: meridianFloatA 5.5s ease-in-out infinite;
+}
+
+.meridian-float-b {
+  animation: meridianFloatB 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meridian-page-enter,
+  .meridian-ambient,
+  .meridian-orbit-ring,
+  .meridian-pulse-dot,
+  .meridian-marquee-track,
+  .meridian-slow-zoom,
+  .meridian-spin-slow,
+  .meridian-float-a,
+  .meridian-float-b {
+    animation: none !important;
+  }
+}
+
+.swiss-dock {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid #e4e6ec;
+  box-shadow: 0 12px 32px -8px rgba(11, 13, 18, 0.16);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fafaf8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d9e0;
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+   Swiss Obsidian Dark Mode (html.dark)
+   Default theme remains Swiss Light Minimal; toggled via navbar Sun/Moon.
+   ========================================================================== */
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark,
+html.dark body {
+  background-color: #090b10 !important;
+  color: #f5f7fa !important;
+}
+
+html.dark .swiss-card {
+  background: #11141c;
+  border-color: #202534;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .swiss-card-hover:hover {
+  border-color: #30384e;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 22px 40px -14px rgba(0, 0, 0, 0.65);
+}
+
+html.dark .swiss-btn-primary {
+  background: #f5f7fa;
+  color: #0b0d12;
+}
+
+html.dark .swiss-btn-primary:hover {
+  background: #e2e6ef;
+  box-shadow: 0 8px 22px -6px rgba(245, 247, 250, 0.22);
+}
+
+html.dark .swiss-dock {
+  background: rgba(17, 20, 28, 0.92);
+  border-color: #23293a;
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #090b10;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #262c3d;
+}
+
+html.dark .meridian-guilloche-bg {
+  background-color: #090b10 !important;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(16, 185, 129, 0.09), transparent 68%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2334D399' stroke-opacity='0.045' stroke-width='0.75'%3E%3Ccircle cx='110' cy='110' r='96'/%3E%3Ccircle cx='110' cy='110' r='76' stroke-dasharray='3 4'/%3E%3Ccircle cx='110' cy='110' r='56'/%3E%3Cellipse cx='110' cy='110' rx='96' ry='36'/%3E%3Cellipse cx='110' cy='110' rx='96' ry='36' transform='rotate(60 110 110)'/%3E%3Cellipse cx='110' cy='110' rx='96' ry='36' transform='rotate(120 110 110)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 220px 220px;
+}
+
+html.dark .banknote-card {
+  background: rgba(17, 20, 28, 0.92) !important;
+  border-color: #202534 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .banknote-card:hover {
+  border-color: #30384e !important;
+}
+
+/* Canvas & Surface Overrides */
+html.dark .bg-\[\#FAFAF8\],
+html.dark .bg-\[\#F2F6F3\] {
+  background-color: #090b10 !important;
+}
+
+html.dark .bg-\[\#FAFAF8\]\/85,
+html.dark .bg-\[\#F2F6F3\]\/90 {
+  background-color: rgba(9, 11, 16, 0.88) !important;
+}
+
+html.dark .from-\[\#F2F6F3\] {
+  --tw-gradient-from: #090b10 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(9, 11, 16, 0) var(--tw-gradient-to-position) !important;
+}
+
+html.dark .border-\[\#D2DFD7\],
+html.dark .border-\[\#CDDBD3\] {
+  border-color: #202534 !important;
+}
+
+html.dark .text-\[\#0B3B2C\],
+html.dark .text-\[\#0B241C\] {
+  color: #f5f7fa !important;
+}
+
+html.dark .text-\[\#3D5A4E\] {
+  color: #9ba3b4 !important;
+}
+
+html.dark .bg-\[\#0B3B2C\] {
+  background-color: #103227 !important;
+  border-color: #1c5743 !important;
+}
+
+html.dark .bg-\[\#FAFAF8\]\/60 {
+  background-color: rgba(9, 11, 16, 0.65) !important;
+}
+
+html.dark .from-\[\#FAFAF8\] {
+  --tw-gradient-from: #090b10 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(9, 11, 16, 0) var(--tw-gradient-to-position) !important;
+}
+
+html.dark .bg-white {
+  background-color: #11141c !important;
+}
+
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/85,
+html.dark .bg-white\/80,
+html.dark .bg-white\/70 {
+  background-color: rgba(17, 20, 28, 0.88) !important;
+}
+
+html.dark .from-white {
+  --tw-gradient-from: #11141c var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(17, 20, 28, 0) var(--tw-gradient-to-position) !important;
+}
+
+html.dark .via-white {
+  --tw-gradient-to: rgba(17, 20, 28, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #11141c var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+html.dark .to-violet-50\/70 {
+  --tw-gradient-to: rgba(109, 40, 217, 0.14) var(--tw-gradient-to-position) !important;
+}
+
+html.dark .bg-\[\#F8F9FA\],
+html.dark .bg-\[\#F4F5F7\],
+html.dark .bg-\[\#F3F4F6\],
+html.dark .bg-\[\#F1F2F6\],
+html.dark .bg-\[\#F1F3F5\] {
+  background-color: #161a24 !important;
+}
+
+html.dark .bg-\[\#ECEEF2\],
+html.dark .bg-\[\#EFEFF2\],
+html.dark .bg-\[\#E6E7EC\],
+html.dark .bg-\[\#E5E7EB\],
+html.dark .bg-slate-100 {
+  background-color: #1e2330 !important;
+}
+
+/* Dark cards vs interactive primary dark pills/buttons */
+html.dark div.bg-\[\#0B0D12\],
+html.dark section.bg-\[\#0B0D12\],
+html.dark a.rounded-2xl.bg-\[\#0B0D12\] {
+  background-color: #141824 !important;
+  color: #f5f7fa !important;
+  border: 1px solid #262d40 !important;
+}
+
+html.dark a.rounded-2xl.bg-\[\#0B0D12\]:hover {
+  background-color: #191f2f !important;
+  border-color: #343d56 !important;
+}
+
+html.dark a.rounded-2xl.bg-\[\#0B0D12\] .bg-white {
+  background-color: #f5f7fa !important;
+  color: #0b0d12 !important;
+}
+
+html.dark div.bg-\[\#0B0D12\] .text-white,
+html.dark section.bg-\[\#0B0D12\] .text-white {
+  color: #f5f7fa !important;
+}
+
+html.dark button.bg-\[\#0B0D12\],
+html.dark a.bg-\[\#0B0D12\]:not(.rounded-2xl),
+html.dark .h-full.bg-\[\#0B0D12\] {
+  background-color: #f5f7fa !important;
+  color: #0b0d12 !important;
+  border-color: #f5f7fa !important;
+}
+
+html.dark button.bg-\[\#0B0D12\]:hover,
+html.dark a.bg-\[\#0B0D12\]:not(.rounded-2xl):hover {
+  background-color: #e2e6ef !important;
+}
+
+html.dark span.bg-\[\#0B0D12\] {
+  background-color: #1e2433 !important;
+  color: #f5f7fa !important;
+  border: 1px solid #2d3548;
+}
+
+/* Borders & Dividers */
+html.dark .border-\[\#E6E7EC\],
+html.dark .border-\[\#E2E4EA\],
+html.dark .border-\[\#E4E6EC\],
+html.dark .border-\[\#ECEEF2\],
+html.dark .border-\[\#F0F1F4\],
+html.dark .border-\[\#F5F6F8\] {
+  border-color: #202534 !important;
+}
+
+html.dark .border-\[\#D9DCE3\],
+html.dark .border-\[\#D1D5DB\],
+html.dark .border-\[\#C7CBD4\] {
+  border-color: #2b3245 !important;
+}
+
+html.dark .border-\[\#0B0D12\] {
+  border-color: #f5f7fa !important;
+}
+
+html.dark .border-\[\#0B0D12\]\/30,
+html.dark .border-\[\#0B0D12\]\/40 {
+  border-color: rgba(245, 247, 250, 0.25) !important;
+}
+
+html.dark .divide-\[\#E2E4EA\] > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-\[\#ECEEF2\] > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-\[\#F0F1F4\] > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-\[\#F1F2F6\] > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-\[\#F3F4F6\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #202534 !important;
+}
+
+html.dark .ring-\[\#E6E7EC\],
+html.dark .ring-black\/10 {
+  --tw-ring-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Typography */
+html.dark .text-\[\#0B0D12\] {
+  color: #f5f7fa !important;
+}
+
+html.dark .text-\[\#374151\],
+html.dark .text-\[\#4B5563\],
+html.dark .text-slate-700 {
+  color: #cbd2df !important;
+}
+
+html.dark .text-\[\#525866\],
+html.dark .text-\[\#6B7280\] {
+  color: #9ba3b4 !important;
+}
+
+html.dark .text-\[\#8A909E\],
+html.dark .text-\[\#9CA3AF\],
+html.dark .text-\[\#B5BBC7\] {
+  color: #747d91 !important;
+}
+
+html.dark .placeholder\:text-\[\#8A909E\]::placeholder,
+html.dark .placeholder\:text-\[\#9CA3AF\]::placeholder,
+html.dark .placeholder\:text-\[\#B5BBC7\]::placeholder {
+  color: #5f687b !important;
+}
+
+/* Semantic Pastel Badges -> Dark Glass Tints */
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.13) !important;
+}
+
+html.dark .border-emerald-200,
+html.dark .border-emerald-200\/80 {
+  border-color: rgba(16, 185, 129, 0.28) !important;
+}
+
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900,
+html.dark .text-emerald-950,
+html.dark .text-\[\#059669\],
+html.dark .text-\[\#047857\] {
+  color: #34d399 !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/90,
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.13) !important;
+}
+
+html.dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.28) !important;
+}
+
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900,
+html.dark .text-amber-950 {
+  color: #fbbf24 !important;
+}
+
+html.dark .bg-red-50,
+html.dark .bg-rose-50 {
+  background-color: rgba(239, 68, 68, 0.13) !important;
+}
+
+html.dark .border-red-200,
+html.dark .border-rose-200,
+html.dark .border-rose-200\/80 {
+  border-color: rgba(239, 68, 68, 0.28) !important;
+}
+
+html.dark .text-red-700,
+html.dark .text-rose-700 {
+  color: #f87171 !important;
+}
+
+html.dark .bg-violet-50,
+html.dark .bg-violet-50\/70,
+html.dark .bg-violet-100 {
+  background-color: rgba(139, 92, 246, 0.15) !important;
+}
+
+html.dark .border-violet-200,
+html.dark .border-violet-200\/70 {
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .text-violet-700,
+html.dark .text-violet-700\/85,
+html.dark .text-violet-900 {
+  color: #a78bfa !important;
+}
+
+/* Interactive Hover & Focus States */
+html.dark .hover\:bg-\[\#F3F4F6\]:hover,
+html.dark .hover\:bg-\[\#F8F9FA\]:hover,
+html.dark .hover\:bg-\[\#FAFAF8\]:hover {
+  background-color: #1a1f2c !important;
+}
+
+html.dark .hover\:bg-black\/\[0\.04\]:hover,
+html.dark .hover\:bg-black\/5:hover,
+html.dark .bg-black\/\[0\.06\] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .hover\:bg-emerald-50:hover {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+html.dark .hover\:bg-amber-50:hover {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+}
+
+html.dark .hover\:text-\[\#0B0D12\]:hover {
+  color: #ffffff !important;
+}
+
+html.dark .hover\:border-\[\#0B0D12\]:hover,
+html.dark .focus\:border-\[\#0B0D12\]:focus {
+  border-color: #f5f7fa !important;
+}
+
+html.dark .hover\:border-\[\#0B0D12\]\/30:hover {
+  border-color: rgba(245, 247, 250, 0.35) !important;
+}
+
+/* Subtle rim on MERIDIAN obsidian logo mark in dark mode */
+html.dark header svg rect[fill="#0B0D12"],
+html.dark footer svg rect[fill="#0B0D12"] {
+  fill: #151926;
+  stroke: #2a3145;
+  stroke-width: 2;
+}
+
+/* Native form selects/inputs */
+html.dark select option {
+  background-color: #11141c;
+  color: #f5f7fa;
+}
+
+/* Complete Dark Mode Polish (Hero, Buttons, Borders, Secondary Text, Armillary Plate) */
+html.dark .bg-white\/75,
+html.dark .bg-white\/60 {
+  background-color: rgba(17, 20, 28, 0.88) !important;
+}
+
+html.dark .bg-\[\#F9FAFB\],
+html.dark .bg-\[\#FAFAFA\] {
+  background-color: #131722 !important;
+}
+
+html.dark .border-\[\#E5E7EB\],
+html.dark .border-\[\#DCE7E0\],
+html.dark .border-\[\#B8CEC1\] {
+  border-color: #242a3a !important;
+}
+
+html.dark .text-\[\#4A5266\],
+html.dark .text-\[\#525B6C\],
+html.dark .text-\[\#6B8578\] {
+  color: #a6b0c3 !important;
+}
+
+html.dark .banknote-btn-primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: #04150e !important;
+  border-color: #34d399 !important;
+  box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.55) !important;
+}
+
+html.dark .banknote-btn-primary:hover {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%) !important;
+  color: #03110b !important;
+}
+
+html.dark .meridian-armillary-plate {
+  background: linear-gradient(145deg, #0f141e 0%, #0b0f17 60%, #0c1c17 100%) !important;
+  border-color: #242c3d !important;
+}
+
+html.dark .meridian-armillary-plate svg [stroke="#0B0D12"] {
+  stroke: #cbd5e1 !important;
+}
+
+html.dark .meridian-armillary-plate svg [fill="#0B0D12"] {
+  fill: #e2e8f0 !important;
+}
+
+html.dark .meridian-armillary-plate svg circle[r="15"][fill="#0B0D12"] {
+  fill: #111827 !important;
+  stroke: #34d399 !important;
+  stroke-width: 1.2 !important;
+}
+
+html.dark .from-\[\#FFFFFF\],
+html.dark .via-\[\#FFFFFF\],
+html.dark .to-\[\#F3FAF6\] {
+  --tw-gradient-from: #0f141e !important;
+  --tw-gradient-via: #0b0f17 !important;
+  --tw-gradient-to: #0c1c17 !important;
+}
+
+/* Live On-Chain Activity Tape Marquee */
+@keyframes meridianTape {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.meridian-tape-track {
+  width: max-content;
+  animation: meridianTape 42s linear infinite;
+}
+
+.meridian-tape-track:hover {
+  animation-play-state: paused;
+}
