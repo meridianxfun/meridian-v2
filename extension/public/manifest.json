@@ -3,7 +3,7 @@
   "name": "MERIDIAN Wallet",
   "short_name": "MERIDIAN",
   "version": "0.1.0",
-  "description": "Non-custodial Ink & EVM wallet with native Uniswap V3 swaps, xStocks portfolio, and EIP-6963 dApp connectivity.",
+  "description": "Non-custodial Ink & EVM wallet with native Ink swaps, xStocks portfolio, and EIP-6963 dApp connectivity.",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",

@@ -384,7 +384,7 @@ export function App() {
         id: `${Date.now()}`,
         type: "swap",
         title: `Swap ${swapAmountIn} ${tIn.symbol} → ${tOut.symbol}`,
-        subtitle: `~${fmtAmt(swapQuote.formattedOut)} ${tOut.symbol} via Ink V3`,
+        subtitle: `~${fmtAmt(swapQuote.formattedOut)} ${tOut.symbol} on Ink`,
         hash,
         chainId: 57073,
         timestamp: Date.now(),
@@ -440,7 +440,7 @@ export function App() {
                   One non-custodial wallet for Ink, xStocks & DeFi.
                 </h1>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  AES-256-GCM encrypted local vault, native Uniswap V3 swaps, EIP-6963 dApp support, and Private Balance (V2) ready.
+                  AES-256-GCM encrypted local vault, native Ink swaps, EIP-6963 dApp support, and Private Balance ready.
                 </p>
               </div>
               <div className="grid grid-cols-3 gap-2 text-center">
@@ -1040,7 +1040,7 @@ export function App() {
         {tab === "swap" && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold">Ink Native V3 Swap</h2>
+              <h2 className="text-sm font-bold">Ink Native Swap</h2>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">
                 SwapRouter02
               </span>
@@ -1049,7 +1049,7 @@ export function App() {
             {activeNet.id !== 57073 ? (
               <div className="rounded-2xl bg-[#0B0E14] border border-white/10 p-5 text-center space-y-3">
                 <p className="text-xs text-slate-300">
-                  Built-in Uniswap V3 Swap runs natively on Ink Mainnet.
+                  Built-in Ink Swap runs natively on Ink Mainnet.
                 </p>
                 <button
                   onClick={async () => {
@@ -1187,7 +1187,7 @@ export function App() {
               <div className="space-y-1.5 text-[11px] text-slate-400 font-mono">
                 <div>• Shield / Unshield ETH & ERC-20 via ZK Proofs</div>
                 <div>• Relayer-backed private transfers (zero linkability)</div>
-                <div>• Private Ink V3/V4 swaps from shielded balance</div>
+                <div>• Private Ink V4 swaps from shielded balance</div>
               </div>
             </div>
           </div>
