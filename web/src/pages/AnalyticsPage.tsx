@@ -832,7 +832,7 @@ export function AnalyticsPage() {
             </p>
           </div>
           <a
-            href="https://github.com/meridianxfun/meridian-protocol"
+            href="https://github.com/meridianxfun/meridian"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FAFAF8] border border-[#E2E4EA] hover:border-[#0B0D12]/30 text-xs font-semibold text-[#0B0D12] transition self-start sm:self-auto"

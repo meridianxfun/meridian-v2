@@ -689,7 +689,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               )}
               <div className="grid grid-cols-2 gap-2">
                 <a
-                  href="https://github.com/meridianxfun/meridian-protocol"
+                  href="https://github.com/meridianxfun/meridian"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 h-8 bg-white border border-[#E5E7EB] hover:border-[#0B0D12] text-[11px] font-mono font-semibold text-[#4A5266] hover:text-[#0B0D12] transition"

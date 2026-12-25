@@ -62,12 +62,12 @@ export function PrivacyPage() {
           <p>
             All core contracts, frontend code, and extension source code are publicly inspectable at{" "}
             <a
-              href="https://github.com/meridianxfun/meridian-protocol"
+              href="https://github.com/meridianxfun/meridian"
               target="_blank"
               rel="noreferrer"
               className="text-emerald-700 underline font-medium"
             >
-              github.com/meridianxfun/meridian-protocol
+              github.com/meridianxfun/meridian
             </a>
             . For security disclosures or privacy questions, reach us via{" "}
             <a

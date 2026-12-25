@@ -159,7 +159,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://github.com/meridianxfun/meridian-protocol"
+                    href="https://github.com/meridianxfun/meridian"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 hover:text-[#0B0D12] transition"
@@ -203,7 +203,7 @@ export function Footer() {
             <p className="text-xs sm:text-sm text-[#4B5563]">{t("© 2026 MERIDIAN. All rights reserved.", "© 2026 MERIDIAN. 保留所有权利。")}</p>
             <div className="flex items-center gap-2.5">
               <a
-                href="https://github.com/meridianxfun/meridian-protocol"
+                href="https://github.com/meridianxfun/meridian"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E2E4EA] hover:border-[#0B0D12]/30 text-xs font-semibold text-[#0B0D12] transition"
