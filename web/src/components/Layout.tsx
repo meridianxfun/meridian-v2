@@ -313,6 +313,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                         { to: "/burn", label: t("Burn Dashboard", "销毁看板"), sub: t("$MRDN supply burn", "$MRDN 永久销毁"), active: isBurn },
                         { to: "/leaderboard", label: t("Season 1 Points", "第一季积分"), sub: t("Live leaderboard", "实时排行榜"), active: isLeaderboard },
                         { to: "/baskets", label: t("xStock Baskets", "xStock 篮子"), sub: t("1-tx AI & index equities", "一键买入美股篮子"), active: location.pathname.startsWith("/baskets") },
+                        { to: "/wallet", label: t("MERIDIAN Wallet", "MERIDIAN 钱包"), sub: t("Chrome extension for Ink", "Ink 浏览器钱包插件"), active: location.pathname.startsWith("/wallet") },
                         { to: "/claims", label: t("Social Claims & V4", "社交领取与 V4"), sub: t("X, Kick, V4 & Stealth", "社交分润 · V4 · 隐私"), active: location.pathname.startsWith("/claims") || location.pathname.startsWith("/v4") },
                         { to: "/docs", label: t("Docs & Contracts", "协议文档"), sub: t("Ink Mainnet ABIs", "Ink 主网合约"), active: location.pathname.startsWith("/docs") },
                       ].map((item) => (
@@ -615,6 +616,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       { label: t("Analytics", "数据看板"), sub: t("TVL & volume", "实时数据"), to: "/analytics" },
                       { label: t("Leaderboard", "排行榜"), sub: t("Points & ranks", "积分排行"), to: "/leaderboard" },
                       { label: t("xStock Baskets", "xStock 篮子"), sub: t("1-tx equity baskets", "一键买入美股篮子"), to: "/baskets" },
+                      { label: t("MERIDIAN Wallet", "MERIDIAN 钱包"), sub: t("Ink browser extension", "Ink 钱包插件"), to: "/wallet" },
                       { label: t("Social Claims & V4", "社交领取与 V4"), sub: t("X, Kick & V4 hooks", "社交分润与 V4"), to: "/claims" },
                       { label: t("Docs", "协议文档"), sub: t("Contracts & guides", "合约与指南"), to: "/docs" },
                     ],

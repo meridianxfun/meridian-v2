@@ -86,6 +86,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/wallet" className="hover:text-[#0B0D12] transition">
+                    {t("MERIDIAN Wallet", "MERIDIAN 钱包")}
+                  </Link>
+                </li>
+                <li>
                   <Link to="/profile" className="hover:text-[#0B0D12] transition">
                     {t("Profile", "我的资产")}
                   </Link>
