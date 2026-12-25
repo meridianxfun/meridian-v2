@@ -28,7 +28,7 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
 
     uint256 public ethMintPrice = 0.005 ether;
     uint256 public mrdnBurnPrice = 1_000_000 ether; // 1,000,000 $MRDN burned to 0x...dEaD
-    string public imageBaseURI = "https://meridianx.fun/nft/genesis/";
+    string public imageBaseURI = "https://raw.githubusercontent.com/meridianxfun/meridian-v2/main/web/public/nft/genesis/";
 
     uint256 public totalSupply;
     uint256 public totalMrdnBurned;
@@ -57,7 +57,7 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
     error EthTransferFailed();
 
     constructor(address _mrdn, address _treasury)
-        ERC721("MERIDIAN Obsidian Pass", "MRDNO")
+        ERC721("MERIDIAN Titanium Pass", "MRDNT")
         Ownable(msg.sender)
     {
         if (_mrdn == address(0) || _treasury == address(0)) revert ZeroAddress();
@@ -175,7 +175,7 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
 
         string memory json = string(
             abi.encodePacked(
-                '{"name":"MERIDIAN Obsidian Pass #',
+                '{"name":"MERIDIAN Titanium Pass #',
                 serial,
                 '","description":"Official 333-supply 3D Titanium Collector Pass for MERIDIAN on Ink Mainnet.","image":"',
                 imageBaseURI,
@@ -184,7 +184,7 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
                 tierName,
                 '"},{"trait_type":"Material","value":"',
                 material,
-                '"},{"trait_type":"Edition","value":"Obsidian 333"},{"trait_type":"Network","value":"Ink Mainnet"}]}'
+                '"},{"trait_type":"Edition","value":"Titanium 333"},{"trait_type":"Network","value":"Ink Mainnet"}]}'
             )
         );
 
@@ -194,7 +194,7 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
     function contractURI() external view returns (string memory) {
         string memory json = string(
             abi.encodePacked(
-                '{"name":"MERIDIAN Obsidian Pass","description":"Official 333-supply 3D Titanium Collector Pass for MERIDIAN on Ink Mainnet.","image":"',
+                '{"name":"MERIDIAN Titanium Pass","description":"Official 333-supply 3D Titanium Collector Pass for MERIDIAN on Ink Mainnet.","image":"',
                 imageBaseURI,
                 'collection.png"}'
             )

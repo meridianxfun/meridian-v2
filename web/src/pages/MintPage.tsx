@@ -14,7 +14,7 @@ import { formatEther, parseAbi } from "viem";
 import { useWallet } from "../context/WalletContext";
 import { getExplorerUrl } from "../config/chains";
 
-export const GENESIS_PASS_ADDRESS = "0x25026F7A0663C20E8293db2C637Fd2635243C06d" as const;
+export const GENESIS_PASS_ADDRESS = "0xB91c9847Cfb0af4F2d9490d62FeabCe2c931D10D" as const;
 const MRDN_ADDRESS = "0xe7d95AF2A587407fCEfc732c8755c3A693bf37E6" as const;
 const BURN_SINK = "0x000000000000000000000000000000000000dEaD" as const;
 
