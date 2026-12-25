@@ -13,7 +13,7 @@ import "@openzeppelin/contracts/utils/Base64.sol";
  * @title MeridianGenesisPass
  * @notice 333-supply Genesis Pass for MERIDIAN on Ink Mainnet (Chain ID 57073).
  *         Supports dual minting: burn $MRDN directly to 0x...dEaD or mint with Native ETH.
- *         100% on-chain SVG artwork & metadata.
+ *         3-tier 3D Luxury Titanium Pass artwork (FOUNDER, VANGUARD, GENESIS) with on-chain JSON metadata.
  */
 contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20;
@@ -28,6 +28,7 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
 
     uint256 public ethMintPrice = 0.005 ether;
     uint256 public mrdnBurnPrice = 1_000_000 ether; // 1,000,000 $MRDN burned to 0x...dEaD
+    string public imageBaseURI = "https://meridianx.fun/nft/genesis/";
 
     uint256 public totalSupply;
     uint256 public totalMrdnBurned;
@@ -45,6 +46,7 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
     event PricesUpdated(uint256 ethMintPrice, uint256 mrdnBurnPrice);
     event MintStatusUpdated(bool active);
     event TreasuryUpdated(address indexed treasury);
+    event ImageBaseURIUpdated(string imageBaseURI);
 
     error MintNotActive();
     error InvalidQuantity();
@@ -133,6 +135,11 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
         emit TreasuryUpdated(_treasury);
     }
 
+    function setImageBaseURI(string calldata _imageBaseURI) external onlyOwner {
+        imageBaseURI = _imageBaseURI;
+        emit ImageBaseURIUpdated(_imageBaseURI);
+    }
+
     function _mintBatch(address to, uint256 quantity) internal returns (uint256 firstId) {
         firstId = totalSupply + 1;
         for (uint256 i = 0; i < quantity; i++) {
@@ -144,15 +151,15 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
     function _tierInfo(uint256 tokenId)
         internal
         pure
-        returns (string memory tierName, string memory accentHex, string memory glowHex)
+        returns (string memory tierName, string memory imageFile, string memory material)
     {
         if (tokenId <= 33) {
-            return ("FOUNDER", "#F59E0B", "#D97706");
+            return ("FOUNDER", "founder.png", "24K Gold & Obsidian Titanium");
         }
         if (tokenId <= 111) {
-            return ("VANGUARD", "#10B981", "#059669");
+            return ("VANGUARD", "vanguard.png", "Holographic Emerald & Obsidian Titanium");
         }
-        return ("GENESIS", "#34D399", "#10B981");
+        return ("GENESIS", "genesis.png", "Forged Carbon, Mint & Ink Titanium");
     }
 
     function _pad3(uint256 n) internal pure returns (string memory) {
@@ -161,70 +168,22 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
         return n.toString();
     }
 
-    function buildSVG(uint256 tokenId) public pure returns (string memory) {
-        (string memory tierName, string memory accent, string memory glow) = _tierInfo(tokenId);
-        string memory serial = _pad3(tokenId);
-
-        string memory part1 = string(
-            abi.encodePacked(
-                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">',
-                '<defs>',
-                '<radialGradient id="g" cx="50%" cy="32%" r="65%">',
-                '<stop offset="0%" stop-color="', glow, '" stop-opacity="0.28"/>',
-                '<stop offset="100%" stop-color="#0B0D12" stop-opacity="0"/>',
-                '</radialGradient>',
-                '</defs>',
-                '<rect width="600" height="600" rx="44" fill="#0B0D12"/>',
-                '<rect width="600" height="600" rx="44" fill="url(#g)"/>',
-                '<rect x="18" y="18" width="564" height="564" rx="34" fill="none" stroke="', accent, '" stroke-opacity="0.45" stroke-width="2"/>'
-            )
-        );
-
-        string memory part2 = string(
-            abi.encodePacked(
-                '<rect x="44" y="44" width="166" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.06" stroke="', accent, '" stroke-opacity="0.55"/>',
-                '<circle cx="64" cy="61" r="5" fill="', accent, '"/>',
-                '<text x="79" y="66" fill="#F9FAFB" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">', tierName, '</text>',
-                '<text x="556" y="66" text-anchor="end" fill="#9CA3AF" font-family="monospace" font-size="14" font-weight="700">#', serial, ' / 333</text>',
-                '<g transform="translate(212, 146)">',
-                '<rect width="176" height="176" rx="44" fill="#11141C" stroke="', accent, '" stroke-opacity="0.45" stroke-width="2"/>',
-                '<circle cx="88" cy="88" r="50" fill="none" stroke="#FFFFFF" stroke-width="7"/>',
-                '<ellipse cx="88" cy="88" rx="22" ry="50" fill="none" stroke="#FFFFFF" stroke-width="5.5"/>',
-                '<line x1="38" y1="88" x2="138" y2="88" stroke="#FFFFFF" stroke-width="5.5"/>',
-                '<circle cx="88" cy="88" r="9.5" fill="', accent, '"/>',
-                '</g>'
-            )
-        );
-
-        string memory part3 = string(
-            abi.encodePacked(
-                '<text x="300" y="388" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="34" font-weight="700" letter-spacing="6">MERIDIAN</text>',
-                '<text x="300" y="424" text-anchor="middle" fill="', accent, '" font-family="monospace" font-size="16" font-weight="700" letter-spacing="4">GENESIS PASS</text>',
-                '<line x1="60" y1="472" x2="540" y2="472" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>',
-                '<text x="60" y="514" fill="#9CA3AF" font-family="monospace" font-size="13">INK MAINNET &#183; 57073</text>',
-                '<text x="540" y="514" text-anchor="end" fill="#E5E7EB" font-family="monospace" font-size="13">meridianx.fun</text>',
-                '<text x="60" y="544" fill="#6B7280" font-family="monospace" font-size="12">UNISWAP V4 &#183; XSTOCKS &#183; .INK</text>',
-                '</svg>'
-            )
-        );
-
-        return string(abi.encodePacked(part1, part2, part3));
-    }
-
     function tokenURI(uint256 tokenId) public view override returns (string memory) {
         _requireOwned(tokenId);
-        (string memory tierName, , ) = _tierInfo(tokenId);
+        (string memory tierName, string memory imageFile, string memory material) = _tierInfo(tokenId);
         string memory serial = _pad3(tokenId);
-        string memory svg = buildSVG(tokenId);
 
         string memory json = string(
             abi.encodePacked(
                 '{"name":"MERIDIAN Genesis Pass #',
                 serial,
-                '","description":"Official 333-supply Genesis Pass for MERIDIAN on Ink Mainnet (Chain ID 57073). Unlocks Genesis Pass profile & leaderboard badges, early access to MERIDIAN Wallet & Pro features, and creator perks at meridianx.fun.","external_url":"https://meridianx.fun/mint","image":"data:image/svg+xml;base64,',
-                Base64.encode(bytes(svg)),
+                '","description":"Official 333-supply 3D Titanium Genesis Pass for MERIDIAN on Ink Mainnet (Chain ID 57073). Unlocks Genesis Pass profile & leaderboard badges, early access to MERIDIAN Wallet & Pro features, and creator perks at meridianx.fun.","external_url":"https://meridianx.fun/mint","image":"',
+                imageBaseURI,
+                imageFile,
                 '","attributes":[{"trait_type":"Tier","value":"',
                 tierName,
+                '"},{"trait_type":"Material","value":"',
+                material,
                 '"},{"trait_type":"Edition","value":"Genesis 333"},{"trait_type":"Network","value":"Ink Mainnet (57073)"}]}'
             )
         );
@@ -232,8 +191,14 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
         return string(abi.encodePacked("data:application/json;base64,", Base64.encode(bytes(json))));
     }
 
-    function contractURI() external pure returns (string memory) {
-        string memory json = '{"name":"MERIDIAN Genesis Pass","description":"333-supply Genesis Pass on Ink Mainnet. Mint by burning $MRDN to 0x...dEaD or with Native ETH.","external_link":"https://meridianx.fun/mint"}';
+    function contractURI() external view returns (string memory) {
+        string memory json = string(
+            abi.encodePacked(
+                '{"name":"MERIDIAN Genesis Pass","description":"333-supply 3D Titanium Genesis Pass on Ink Mainnet. Mint by burning $MRDN to 0x...dEaD or with Native ETH.","image":"',
+                imageBaseURI,
+                'collection.png","external_link":"https://meridianx.fun/mint"}'
+            )
+        );
         return string(abi.encodePacked("data:application/json;base64,", Base64.encode(bytes(json))));
     }
 }

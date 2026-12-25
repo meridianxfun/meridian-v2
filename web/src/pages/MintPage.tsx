@@ -14,9 +14,52 @@ import { formatEther, parseAbi } from "viem";
 import { useWallet } from "../context/WalletContext";
 import { getExplorerUrl } from "../config/chains";
 
-export const GENESIS_PASS_ADDRESS = "0xEbca1e0bBbD42727C7aC9e50f98010C10EA77Ee0" as const;
+export const GENESIS_PASS_ADDRESS = "0x2467469ac970e791932A1Ce1b2783dD2aF29B377" as const;
 const MRDN_ADDRESS = "0xe7d95AF2A587407fCEfc732c8755c3A693bf37E6" as const;
 const BURN_SINK = "0x000000000000000000000000000000000000dEaD" as const;
+
+type PassTierKey = "FOUNDER" | "VANGUARD" | "GENESIS";
+
+const PASS_TIERS: Record<
+  PassTierKey,
+  {
+    name: PassTierKey;
+    range: string;
+    sampleSerial: string;
+    image: string;
+    material: string;
+    accent: string;
+    pillClass: string;
+  }
+> = {
+  FOUNDER: {
+    name: "FOUNDER",
+    range: "#001–#033",
+    sampleSerial: "001",
+    image: "/nft/genesis/founder.png",
+    material: "24K Gold & Obsidian Titanium",
+    accent: "#F59E0B",
+    pillClass: "bg-amber-500/10 text-amber-700 border-amber-500/30",
+  },
+  VANGUARD: {
+    name: "VANGUARD",
+    range: "#034–#111",
+    sampleSerial: "034",
+    image: "/nft/genesis/vanguard.png",
+    material: "Holographic Emerald & Obsidian Titanium",
+    accent: "#10B981",
+    pillClass: "bg-emerald-500/10 text-emerald-700 border-emerald-500/30",
+  },
+  GENESIS: {
+    name: "GENESIS",
+    range: "#112–#333",
+    sampleSerial: "112",
+    image: "/nft/genesis/genesis.png",
+    material: "Forged Carbon, Mint & Ink Titanium",
+    accent: "#A855F7",
+    pillClass: "bg-purple-500/10 text-purple-700 border-purple-500/30",
+  },
+};
 
 export const GENESIS_PASS_ABI = parseAbi([
   "function MAX_SUPPLY() view returns (uint256)",
@@ -75,6 +118,7 @@ export function MintPage() {
   const [txHash, setTxHash] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [previewTier, setPreviewTier] = useState<PassTierKey | null>(null);
 
   const refresh = useCallback(async () => {
     if (!publicClient) return;
@@ -138,9 +182,11 @@ export function MintPage() {
   }, [refresh]);
 
   const nextId = Math.min(totalSupply + 1, maxSupply);
-  const nextTier = nextId <= 33 ? "FOUNDER" : nextId <= 111 ? "VANGUARD" : "GENESIS";
-  const nextAccent = nextId <= 33 ? "#F59E0B" : nextId <= 111 ? "#10B981" : "#34D399";
-  const serialPadded = String(nextId).padStart(3, "0");
+  const nextTier: PassTierKey = nextId <= 33 ? "FOUNDER" : nextId <= 111 ? "VANGUARD" : "GENESIS";
+  const activeTierKey = previewTier ?? nextTier;
+  const activeTier = PASS_TIERS[activeTierKey];
+  const displaySerial =
+    previewTier && previewTier !== nextTier ? activeTier.sampleSerial : String(nextId).padStart(3, "0");
 
   const requiredMrdnWei = mrdnPriceWei * BigInt(qty);
   const requiredEthWei = ethPriceWei * BigInt(qty);
@@ -221,65 +267,60 @@ export function MintPage() {
     <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-12">
       {/* Hero Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 items-center">
-        {/* Left: Live On-Chain SVG Preview Card */}
+        {/* Left: High-Res 3D Luxury Titanium Pass Preview */}
         <div className="flex flex-col items-center gap-4">
-          <div className="relative w-full max-w-[440px] aspect-square rounded-[36px] bg-[#0B0D12] border border-white/10 shadow-2xl overflow-hidden p-7 flex flex-col justify-between">
-            <div
-              className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full blur-3xl opacity-25"
-              style={{ backgroundColor: nextAccent }}
+          <div className="group relative w-full max-w-[460px] aspect-square rounded-[32px] bg-[#07090D] border border-white/15 shadow-2xl overflow-hidden">
+            <img
+              src={activeTier.image}
+              alt={`MERIDIAN Genesis Pass — ${activeTier.name} Edition`}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <div className="relative flex items-center justify-between">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/75 via-black/30 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+
+            <div className="absolute top-5 inset-x-5 flex items-center justify-between">
               <span
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold tracking-[0.18em] text-white bg-white/[0.06] border"
-                style={{ borderColor: `${nextAccent}88` }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold tracking-[0.18em] text-white bg-black/55 backdrop-blur-md border"
+                style={{ borderColor: `${activeTier.accent}88` }}
               >
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: nextAccent }} />
-                {nextTier}
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: activeTier.accent }} />
+                {activeTier.name}
               </span>
-              <span className="text-xs font-mono font-bold text-[#9CA3AF]">
-                #{serialPadded} / {maxSupply}
+              <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/10 text-xs font-mono font-bold text-[#E5E7EB]">
+                #{displaySerial} / {maxSupply}
               </span>
             </div>
 
-            <div className="relative flex flex-col items-center gap-4 my-auto">
-              <div
-                className="w-32 h-32 rounded-[32px] bg-[#11141C] border flex items-center justify-center shadow-lg"
-                style={{ borderColor: `${nextAccent}66` }}
-              >
-                <svg viewBox="0 0 68 68" className="w-20 h-20">
-                  <circle cx="34" cy="34" r="21" fill="none" stroke="#FFFFFF" strokeWidth="3.2" />
-                  <ellipse cx="34" cy="34" rx="9.2" ry="21" fill="none" stroke="#FFFFFF" strokeWidth="2.6" />
-                  <line x1="13" y1="34" x2="55" y2="34" stroke="#FFFFFF" strokeWidth="2.5" />
-                  <circle cx="34" cy="34" r="4" fill={nextAccent} />
-                </svg>
+            <div className="absolute bottom-5 inset-x-5 flex items-end justify-between gap-2">
+              <div>
+                <div className="text-sm font-bold tracking-[0.2em] text-white">MERIDIAN</div>
+                <div className="text-[11px] font-mono text-[#D1D5DB]">{activeTier.material}</div>
               </div>
-              <div className="text-center space-y-1">
-                <div className="text-2xl sm:text-3xl font-bold tracking-[0.22em] text-white">MERIDIAN</div>
-                <div
-                  className="text-xs font-mono font-bold tracking-[0.26em]"
-                  style={{ color: nextAccent }}
-                >
-                  GENESIS PASS
-                </div>
-              </div>
-            </div>
-
-            <div className="relative pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-[#9CA3AF]">
-              <span>INK MAINNET · 57073</span>
-              <span className="text-[#E5E7EB]">100% ON-CHAIN SVG</span>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#9CA3AF]">
+                INK · 57073
+              </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono text-[#6B7280]">
-            <span className="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/20">
-              #001–#033 FOUNDER
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
-              #034–#111 VANGUARD
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-700 border border-teal-500/20">
-              #112–#333 GENESIS
-            </span>
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono">
+            {(["FOUNDER", "VANGUARD", "GENESIS"] as const).map((tierKey) => {
+              const tier = PASS_TIERS[tierKey];
+              const isSelected = activeTierKey === tierKey;
+              return (
+                <button
+                  key={tierKey}
+                  type="button"
+                  onClick={() => setPreviewTier(tierKey)}
+                  className={`px-3 py-1.5 rounded-full border transition cursor-pointer ${
+                    isSelected
+                      ? "bg-[#0B0D12] text-white border-[#0B0D12] shadow-sm"
+                      : `${tier.pillClass} hover:opacity-90`
+                  }`}
+                >
+                  {tier.range} {tier.name}
+                </button>
+              );
+            })}
           </div>
         </div>
 
