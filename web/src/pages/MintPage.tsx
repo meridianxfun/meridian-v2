@@ -14,7 +14,7 @@ import { formatEther, parseAbi } from "viem";
 import { useWallet } from "../context/WalletContext";
 import { getExplorerUrl } from "../config/chains";
 
-export const GENESIS_PASS_ADDRESS = "0x2467469ac970e791932A1Ce1b2783dD2aF29B377" as const;
+export const GENESIS_PASS_ADDRESS = "0x25026F7A0663C20E8293db2C637Fd2635243C06d" as const;
 const MRDN_ADDRESS = "0xe7d95AF2A587407fCEfc732c8755c3A693bf37E6" as const;
 const BURN_SINK = "0x000000000000000000000000000000000000dEaD" as const;
 
@@ -454,6 +454,8 @@ export function MintPage() {
                 <Loader2 className="w-4 h-4 animate-spin" />
                 <span>{busy}</span>
               </>
+            ) : !mintActive ? (
+              <span>Mint Paused · Opening Soon</span>
             ) : !isConnected ? (
               <span>Connect Wallet to Mint</span>
             ) : isWrongChain ? (

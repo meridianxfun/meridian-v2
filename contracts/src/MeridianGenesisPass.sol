@@ -32,7 +32,7 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
 
     uint256 public totalSupply;
     uint256 public totalMrdnBurned;
-    bool public mintActive = true;
+    bool public mintActive = false;
 
     mapping(address => uint256) public mintedByWallet;
 
@@ -57,7 +57,7 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
     error EthTransferFailed();
 
     constructor(address _mrdn, address _treasury)
-        ERC721("MERIDIAN Genesis Pass", "MRDNP")
+        ERC721("MERIDIAN Obsidian Pass", "MRDNO")
         Ownable(msg.sender)
     {
         if (_mrdn == address(0) || _treasury == address(0)) revert ZeroAddress();
@@ -175,16 +175,16 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
 
         string memory json = string(
             abi.encodePacked(
-                '{"name":"MERIDIAN Genesis Pass #',
+                '{"name":"MERIDIAN Obsidian Pass #',
                 serial,
-                '","description":"Official 333-supply 3D Titanium Genesis Pass for MERIDIAN on Ink Mainnet (Chain ID 57073). Unlocks Genesis Pass profile & leaderboard badges, early access to MERIDIAN Wallet & Pro features, and creator perks at meridianx.fun.","external_url":"https://meridianx.fun/mint","image":"',
+                '","description":"Official 333-supply 3D Titanium Collector Pass for MERIDIAN on Ink Mainnet.","image":"',
                 imageBaseURI,
                 imageFile,
                 '","attributes":[{"trait_type":"Tier","value":"',
                 tierName,
                 '"},{"trait_type":"Material","value":"',
                 material,
-                '"},{"trait_type":"Edition","value":"Genesis 333"},{"trait_type":"Network","value":"Ink Mainnet (57073)"}]}'
+                '"},{"trait_type":"Edition","value":"Obsidian 333"},{"trait_type":"Network","value":"Ink Mainnet"}]}'
             )
         );
 
@@ -194,9 +194,9 @@ contract MeridianGenesisPass is ERC721, Ownable, ReentrancyGuard {
     function contractURI() external view returns (string memory) {
         string memory json = string(
             abi.encodePacked(
-                '{"name":"MERIDIAN Genesis Pass","description":"333-supply 3D Titanium Genesis Pass on Ink Mainnet. Mint by burning $MRDN to 0x...dEaD or with Native ETH.","image":"',
+                '{"name":"MERIDIAN Obsidian Pass","description":"Official 333-supply 3D Titanium Collector Pass for MERIDIAN on Ink Mainnet.","image":"',
                 imageBaseURI,
-                'collection.png","external_link":"https://meridianx.fun/mint"}'
+                'collection.png"}'
             )
         );
         return string(abi.encodePacked("data:application/json;base64,", Base64.encode(bytes(json))));
