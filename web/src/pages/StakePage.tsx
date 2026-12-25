@@ -7,6 +7,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { useLaunchpadData, useDeployment } from "../hooks/useLaunchpadData";
 import { MERIDIAN_STAKING_ABI } from "../config/abis";
 import { formatUsd, shortAddr } from "../components/Brand";
+import { InkAddress } from "../components/InkAddress";
 
 const MRDN_ADDRESS = "0xe7d95AF2A587407fCEfc732c8755c3A693bf37E6" as Address;
 const WETH_ADDRESS = "0x4200000000000000000000000000000000000006" as Address;
@@ -1089,7 +1090,7 @@ export function StakePage() {
                             rel="noreferrer"
                             className="text-[#0B0D12] hover:underline underline-offset-2 inline-flex items-center gap-1"
                           >
-                            {shortAddr(row.address)}
+                            <InkAddress address={row.address} showAvatar avatarSize={18} />
                             <ExternalLink className="w-3 h-3 text-[#9CA3AF]" />
                           </a>
                           {isMe && (

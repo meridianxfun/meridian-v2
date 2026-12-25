@@ -24,6 +24,7 @@ import {
 import { getExplorerUrl } from "../config/chains";
 import { getStockMeta, getPairTicker, getAnchorDecimals } from "../config/stocks";
 import { StockBadge, TokenAvatar, OfficialTokenBadge, isOfficialToken, formatUsd, formatCompact, shortAddr } from "../components/Brand";
+import { InkAddress } from "../components/InkAddress";
 import { TokenChart } from "../components/TokenChart";
 import { ShareCardModal } from "../components/ShareCardModal";
 
@@ -1218,7 +1219,7 @@ export function TokenDetailPage() {
                         rel="noreferrer"
                         className="font-mono text-[#6B7280] hover:text-[#0B0D12] hover:underline whitespace-nowrap"
                       >
-                        {shortAddr(s.trader)}
+                        <InkAddress address={s.trader} />
                       </a>
                       <div className="flex items-center gap-3 shrink-0">
                         <span className="text-[#6B7280] whitespace-nowrap">{formatAge(s.timestamp)}</span>
@@ -1278,7 +1279,7 @@ export function TokenDetailPage() {
                             rel="noreferrer"
                             className="hover:text-[#0B0D12] hover:underline"
                           >
-                            {shortAddr(s.trader)}
+                            <InkAddress address={s.trader} />
                           </a>
                         </td>
                         <td className="py-2.5 px-3 text-[#6B7280] font-sans text-[11px] whitespace-nowrap">
@@ -1326,7 +1327,7 @@ export function TokenDetailPage() {
                           rel="noreferrer"
                           className="text-[#0B0D12] hover:text-emerald-700 hover:underline"
                         >
-                          {shortAddr(h.address)}
+                          <InkAddress address={h.address} />
                         </a>
                         {h.tag && (
                           <span
@@ -1420,7 +1421,7 @@ export function TokenDetailPage() {
                   rel="noreferrer"
                   className="font-mono text-[#0B0D12] hover:text-emerald-700 inline-flex items-center gap-1"
                 >
-                  {shortAddr(addr)} <ExternalLink className="w-3 h-3" />
+                  {label === "Creator" ? <InkAddress address={addr} /> : shortAddr(addr)} <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
             ))}

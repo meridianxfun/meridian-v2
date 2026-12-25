@@ -8,6 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@inknameservice/sdk": "^0.3.0",
     "@nktkas/hyperliquid": "^0.33.3",
     "@privy-io/react-auth": "^3.53.1",
     "@stripe/stripe-js": "^10.5.1",

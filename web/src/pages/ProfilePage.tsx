@@ -32,6 +32,7 @@ import { ANCHOR_TOKEN_ABI, DEEP_FACTORY_ABI, MERIDIAN_STAKING_ABI, WETH_ABI } fr
 import { getChainById, getExplorerUrl } from "../config/chains";
 import { getPairTicker, getAnchorDecimals } from "../config/stocks";
 import { StockBadge, TokenAvatar, formatUsd, formatCompact, shortAddr } from "../components/Brand";
+import { useInkName } from "../hooks/useInkName";
 import { PortfolioOverviewPanel } from "../components/PortfolioOverviewPanel";
 
 type ProfileTab = "defi" | "holdings" | "created" | "vaults" | "assets" | "send";
@@ -171,6 +172,7 @@ export function ProfilePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { tokens, vaults, anchors, loading, refresh } = useLaunchpadData();
   const { deployment } = useDeployment();
+  const { name: inkName, avatar: inkAvatar } = useInkName(address);
   const activeChain = getChainById(selectedChainId);
 
   const initialTab = (searchParams.get("tab") as ProfileTab) || "defi";
@@ -708,8 +710,12 @@ export function ProfilePage() {
     ctx.fillText("INK MAINNET · PORTFOLIO", w - 290, 76);
 
     // User identity
-    const title = profile.name || shortAddr(address);
-    const sub = profile.handle ? `@${profile.handle} · ${shortAddr(address)}` : shortAddr(address);
+    const title = profile.name || inkName || shortAddr(address);
+    const sub = profile.handle
+      ? `@${profile.handle} · ${inkName ? `${inkName} · ` : ""}${shortAddr(address)}`
+      : inkName
+      ? `${inkName} · ${shortAddr(address)}`
+      : shortAddr(address);
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "700 44px Georgia, serif";
     ctx.fillText(title, 64, 175);
@@ -836,9 +842,21 @@ export function ProfilePage() {
           </div>
           <div className="min-w-0 space-y-1">
             <div className="flex items-center flex-wrap gap-2">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#0B0D12] truncate">
-                {profile.name || shortAddr(address)}
+              <h1 className="text-xl sm:text-2xl font-bold text-[#0B0D12] truncate inline-flex items-center gap-2">
+                {inkAvatar && !profile.avatarUrl && (
+                  <img
+                    src={inkAvatar}
+                    alt={inkName || address}
+                    className="w-6 h-6 rounded-full object-cover border border-black/10 shrink-0"
+                  />
+                )}
+                <span>{profile.name || inkName || shortAddr(address)}</span>
               </h1>
+              {inkName && profile.name && (
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-mono font-semibold text-emerald-700">
+                  {inkName}
+                </span>
+              )}
               {profile.handle && (
                 <span className="text-xs font-mono font-medium text-[#6B7280]">@{profile.handle}</span>
               )}
@@ -855,7 +873,7 @@ export function ProfilePage() {
               <p className="text-xs text-[#525866] max-w-xl leading-relaxed">{profile.bio}</p>
             )}
             <div className="flex items-center flex-wrap gap-2 pt-0.5">
-              {profile.name && (
+              {(profile.name || inkName) && (
                 <span className="font-mono text-xs font-medium text-[#6B7280]">{shortAddr(address)}</span>
               )}
               <button
@@ -1090,9 +1108,10 @@ export function ProfilePage() {
               </div>
 
               <div>
-                <div className="font-serif text-xl font-bold truncate">{profile.name || shortAddr(address)}</div>
+                <div className="font-serif text-xl font-bold truncate">{profile.name || inkName || shortAddr(address)}</div>
                 <div className="text-[11px] font-mono text-white/60">
                   {profile.handle ? `@${profile.handle} · ` : ""}
+                  {inkName && profile.name ? `${inkName} · ` : ""}
                   {shortAddr(address)}
                 </div>
               </div>

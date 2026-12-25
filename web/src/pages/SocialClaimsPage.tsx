@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 import { useWallet } from "../context/WalletContext";
 import { useLaunchpadData } from "../hooks/useLaunchpadData";
-import { TokenAvatar, formatUsd, shortAddr } from "../components/Brand";
+import { TokenAvatar, formatUsd } from "../components/Brand";
+import { InkAddress } from "../components/InkAddress";
 import { INK_UNISWAP_V4 } from "../config/v4";
 import { StealthScannerPanel } from "../components/StealthScannerPanel";
 
@@ -280,7 +281,7 @@ export function SocialClaimsPage() {
               <div className="flex items-center justify-between font-mono">
                 <span>Payout wallet</span>
                 <span className="text-[#0B0D12] font-semibold">
-                  {isConnected && address ? shortAddr(address) : "Not connected"}
+                  {isConnected && address ? <InkAddress address={address} showAvatar avatarSize={16} /> : "Not connected"}
                 </span>
               </div>
               <div className="flex items-center justify-between font-mono">

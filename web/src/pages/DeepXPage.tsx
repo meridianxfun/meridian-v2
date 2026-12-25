@@ -33,6 +33,7 @@ import {
 import { getAnchorDecimals, getPairTicker } from "../config/stocks";
 import { getExplorerUrl } from "../config/chains";
 import { StockBadge, TokenAvatar, formatUsd, shortAddr } from "../components/Brand";
+import { InkAddress } from "../components/InkAddress";
 
 interface VaultActivityItem {
   type: "Minted" | "Redeemed" | "Rebalanced";
@@ -1131,7 +1132,7 @@ export function DeepXPage() {
                         rel="noreferrer"
                         className="font-mono text-[#0B0D12] hover:text-emerald-700 truncate"
                       >
-                        {shortAddr(h.address)}
+                        <InkAddress address={h.address} />
                       </a>
                     </div>
                     <div className="text-right font-mono shrink-0">

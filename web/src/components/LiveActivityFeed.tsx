@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowDownLeft, ArrowUpRight, ExternalLink, RefreshCw } from "lucide-react";
 import { decodeEventLog, formatEther, formatUnits, parseAbiItem } from "viem";
 import { TokenAvatar, OfficialTokenBadge, isOfficialToken, formatUsd } from "./Brand";
+import { InkAddress } from "./InkAddress";
 import { getAnchorDecimals, getPairTicker } from "../config/stocks";
 import { useWallet } from "../context/WalletContext";
 import { useLanguage } from "../context/LanguageContext";
@@ -53,11 +54,6 @@ function timeAgo(tsSec: number): string {
   if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
   if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
   return `${Math.floor(diff / 86400)}d ago`;
-}
-
-function shortAddr(addr: string): string {
-  if (!addr || addr.length < 10) return addr;
-  return `${addr.slice(0, 6)}…${addr.slice(-4)}`;
 }
 
 function decodePoolSwap(
@@ -364,7 +360,7 @@ export function LiveActivityFeed({
                       <div className="text-[11px] font-mono text-[#6B7280] truncate">
                         {formatCompactTokens(t.tokenAmount)} ${t.tokenSymbol}
                         <span className="mx-1.5 text-[#D1D5DB]">·</span>
-                        {shortAddr(t.trader)}
+                        <InkAddress address={t.trader} />
                       </div>
                     </div>
                   </Link>

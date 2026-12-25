@@ -13,7 +13,8 @@ import {
 import { useLaunchpadData, useDeployment } from "../hooks/useLaunchpadData";
 import { useWallet } from "../context/WalletContext";
 import { DEEP_FACTORY_ABI } from "../config/abis";
-import { formatUsd, shortAddr } from "../components/Brand";
+import { formatUsd } from "../components/Brand";
+import { InkAddress } from "../components/InkAddress";
 import { AutonomousBuybackPanel } from "../components/AutonomousBuybackPanel";
 
 const MRDN_ADDRESS = "0xe7d95AF2A587407fCEfc732c8755c3A693bf37E6";
@@ -329,7 +330,7 @@ export function BurnPage() {
                       +{fmtCompact(tx.amount)} $MRDN
                     </div>
                     <div className="text-[11px] font-mono text-[#6B7280] truncate">
-                      from {shortAddr(tx.from)}
+                      from <InkAddress address={tx.from} />
                     </div>
                   </div>
                   <div className="text-right shrink-0">

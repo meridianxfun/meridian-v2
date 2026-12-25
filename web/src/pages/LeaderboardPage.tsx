@@ -15,7 +15,8 @@ import {
 import { useLaunchpadData } from "../hooks/useLaunchpadData";
 import { useWallet } from "../context/WalletContext";
 import { MERIDIAN_STAKING_ABI } from "../config/abis";
-import { formatUsd, shortAddr } from "../components/Brand";
+import { formatUsd } from "../components/Brand";
+import { InkAddress } from "../components/InkAddress";
 
 const MRDN_ADDRESS = "0xe7d95AF2A587407fCEfc732c8755c3A693bf37E6" as Address;
 const STAKING_ADDRESS = "0xc2842f9e1a65c846cdb362d55fdb2e65a100577a" as Address;
@@ -351,7 +352,7 @@ export function LeaderboardPage() {
                               rel="noreferrer"
                               className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-[#0B0D12] hover:text-emerald-700"
                             >
-                              {shortAddr(h.address)}
+                              <InkAddress address={h.address} showAvatar avatarSize={18} />
                               <ExternalLink className="w-3 h-3 text-[#9CA3AF]" />
                             </a>
                             {h.stakedBalance > 0 && (
@@ -421,7 +422,7 @@ export function LeaderboardPage() {
                         rel="noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-[#0B0D12] hover:text-emerald-700"
                       >
-                        {shortAddr(c.creator)}
+                        <InkAddress address={c.creator} showAvatar avatarSize={18} />
                         <ExternalLink className="w-3 h-3 text-[#9CA3AF]" />
                       </a>
                       <div className="text-[11px] font-mono text-[#6B7280]">

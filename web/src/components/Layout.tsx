@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Home, Plus, Compass, Layers, ArrowLeftRight, ChevronDown, ShieldCheck, LogOut, User, Menu, X, Search, Send, KeyRound, Sun, Moon, Globe } from "lucide-react";
-import { OnyxWordmark, shortAddr } from "./Brand";
+import { OnyxWordmark } from "./Brand";
+import { InkAddress } from "./InkAddress";
 import { useWallet } from "../context/WalletContext";
 import { useLanguage } from "../context/LanguageContext";
 import { SUPPORTED_CHAINS, getChainById } from "../config/chains";
@@ -163,7 +164,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold transition"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  {address.slice(0, 6)}…{address.slice(-4)}
+                  <InkAddress address={address} showAvatar avatarSize={16} />
                 </button>
               ) : (
                 <button
@@ -429,7 +430,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 >
                   <span className="w-2 h-2 rounded-full bg-[#0F6B4E] shrink-0" />
                   <span className="text-[11px] sm:text-xs font-mono font-medium text-[#0B3B2C] whitespace-nowrap">
-                    {shortAddr(address)}
+                    <InkAddress address={address} showAvatar avatarSize={16} />
                   </span>
                 </Link>
                 <Link
@@ -545,7 +546,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#0B0D12]"
                     >
                       <span className="w-2 h-2 rounded-full bg-[#0F766E]" />
-                      {shortAddr(address)}
+                      <InkAddress address={address} showAvatar avatarSize={16} />
                     </Link>
                     <button
                       type="button"
