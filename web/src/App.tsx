@@ -25,6 +25,7 @@ const PrivacyPage = lazy(() => import("./pages/PrivacyPage").then((m) => ({ defa
 const SocialClaimsPage = lazy(() => import("./pages/SocialClaimsPage").then((m) => ({ default: m.SocialClaimsPage })));
 const BasketsPage = lazy(() => import("./pages/BasketsPage").then((m) => ({ default: m.BasketsPage })));
 const WalletPage = lazy(() => import("./pages/WalletPage").then((m) => ({ default: m.WalletPage })));
+const MintPage = lazy(() => import("./pages/MintPage").then((m) => ({ default: m.MintPage })));
 
 function PageLoader() {
   return (
@@ -105,6 +106,7 @@ export default function App() {
                 <Route path="/v4" element={<SocialClaimsPage />} />
                 <Route path="/baskets" element={<BasketsPage />} />
                 <Route path="/wallet" element={<WalletPage />} />
+                <Route path="/mint" element={<MintPage />} />
                 <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>

@@ -91,6 +91,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/mint" className="hover:text-[#0B0D12] transition">
+                    {t("Genesis Pass", "创世通行证")}
+                  </Link>
+                </li>
+                <li>
                   <Link to="/profile" className="hover:text-[#0B0D12] transition">
                     {t("Profile", "我的资产")}
                   </Link>

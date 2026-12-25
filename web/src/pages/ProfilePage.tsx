@@ -33,6 +33,7 @@ import { getChainById, getExplorerUrl } from "../config/chains";
 import { getPairTicker, getAnchorDecimals } from "../config/stocks";
 import { StockBadge, TokenAvatar, formatUsd, formatCompact, shortAddr } from "../components/Brand";
 import { useInkName } from "../hooks/useInkName";
+import { GENESIS_PASS_ABI, GENESIS_PASS_ADDRESS } from "./MintPage";
 import { PortfolioOverviewPanel } from "../components/PortfolioOverviewPanel";
 
 type ProfileTab = "defi" | "holdings" | "created" | "vaults" | "assets" | "send";
@@ -173,6 +174,31 @@ export function ProfilePage() {
   const { tokens, vaults, anchors, loading, refresh } = useLaunchpadData();
   const { deployment } = useDeployment();
   const { name: inkName, avatar: inkAvatar } = useInkName(address);
+  const [genesisPassCount, setGenesisPassCount] = useState(0);
+
+  useEffect(() => {
+    if (!address || !publicClient) {
+      setGenesisPassCount(0);
+      return;
+    }
+    let cancelled = false;
+    publicClient
+      .readContract({
+        address: GENESIS_PASS_ADDRESS,
+        abi: GENESIS_PASS_ABI,
+        functionName: "balanceOf",
+        args: [address],
+      })
+      .then((b) => {
+        if (!cancelled) setGenesisPassCount(Number(b));
+      })
+      .catch(() => {
+        if (!cancelled) setGenesisPassCount(0);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [address, publicClient]);
   const activeChain = getChainById(selectedChainId);
 
   const initialTab = (searchParams.get("tab") as ProfileTab) || "defi";
@@ -856,6 +882,14 @@ export function ProfilePage() {
                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-mono font-semibold text-emerald-700">
                   {inkName}
                 </span>
+              )}
+              {genesisPassCount > 0 && (
+                <Link
+                  to="/mint"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0B0D12] text-emerald-400 border border-emerald-500/35 text-[11px] font-mono font-semibold hover:bg-[#1A1F2B] transition"
+                >
+                  <span>◆ Genesis Pass{genesisPassCount > 1 ? ` ×${genesisPassCount}` : ""}</span>
+                </Link>
               )}
               {profile.handle && (
                 <span className="text-xs font-mono font-medium text-[#6B7280]">@{profile.handle}</span>
