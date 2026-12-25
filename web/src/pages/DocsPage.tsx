@@ -106,6 +106,37 @@ function ContractRow({
   );
 }
 
+function CodeBlock({
+  id,
+  label,
+  code,
+  copied,
+  copy,
+}: {
+  id: string;
+  label: string;
+  code: string;
+  copied: string | null;
+  copy: (key: string, val: string) => void;
+}) {
+  return (
+    <div className="rounded-2xl border border-[#E2E4EA] bg-[#0B0D12] text-[#E5E7EB] overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-white/10 bg-white/[0.03]">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-[#9CA3AF]">{label}</span>
+        <button
+          type="button"
+          onClick={() => copy(id, code)}
+          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#D1D5DB] hover:text-white transition"
+        >
+          {copied === id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+          <span>{copied === id ? "Copied" : "Copy"}</span>
+        </button>
+      </div>
+      <pre className="p-4 text-xs font-mono leading-relaxed overflow-x-auto">{code}</pre>
+    </div>
+  );
+}
+
 const DOC_PAGES: DocPageDef[] = [
   {
     slug: "overview",
@@ -615,6 +646,239 @@ const DOC_PAGES: DocPageDef[] = [
             />
           ))}
         </div>
+      </div>
+    ),
+  },
+  {
+    slug: "integrations",
+    group: "Under the hood",
+    title: "Integrations",
+    subtitle:
+      "Everything platforms, indexers, trading terminals (e.g. fomo), and aggregators need to index and route MERIDIAN launches on Ink Mainnet.",
+    toc: [
+      { id: "int-quickstart", label: "Network & quickstart" },
+      { id: "int-contracts", label: "Core contracts" },
+      { id: "int-launches", label: "Indexing launches" },
+      { id: "int-poolkey", label: "V4 PoolKey & live price" },
+      { id: "int-swaps", label: "Swaps & execution" },
+      { id: "int-metadata", label: "Metadata & deep links" },
+    ],
+    render: ({ factoryAddr, chainId, copied, copy }) => (
+      <div className="space-y-5 text-sm sm:text-[15px] leading-relaxed text-[#374151]">
+        <Callout title="Built for indexers, aggregators & trading terminals">
+          Every MERIDIAN launch on <strong className="text-[#0B0D12]">Ink Mainnet (Chain ID 57073)</strong> deploys
+          directly into official <strong className="text-[#0B0D12]">Uniswap V4</strong> pools with standard ERC-20
+          tokens, deterministic <code className="font-mono text-xs">PoolKey</code> parameters, and permissionless
+          on-chain events. No API key or allowlist is required.
+        </Callout>
+
+        <SectionHeading id="int-quickstart">Network &amp; quickstart</SectionHeading>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {[
+            ["Chain", "Ink Mainnet (EVM · OP Stack)"],
+            ["Chain ID", "57073"],
+            ["Public RPC", "https://rpc-gel.inkonchain.com"],
+            ["Block Explorer", "https://explorer.inkonchain.com"],
+            ["Token Page URL", "https://meridianx.fun/tokens/{tokenAddress}"],
+            ["Open-Source ABIs", "https://github.com/meridianxfun/meridian"],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded-xl bg-white border border-[#E2E4EA] px-3.5 py-2.5">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#8A909E]">{k}</div>
+              <div className="text-xs font-mono text-[#0B0D12] mt-0.5 break-all">{v}</div>
+            </div>
+          ))}
+        </div>
+
+        <SectionHeading id="int-contracts">Core contracts (Ink Mainnet · 57073)</SectionHeading>
+        <p>
+          All new launches go through <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">MeridianV4Factory</code>{" "}
+          wired directly into Ink&apos;s official Uniswap V4 <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">PoolManager</code>.
+          Legacy V3 launches can also be indexed via <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">MeridianV3Factory</code>.
+        </p>
+        <div className="rounded-2xl bg-white border border-[#E2E4EA] px-4">
+          {[
+            ["MeridianV4Factory", "0x7Ad3869AfcDE3b400aB36Ff198f7479063e62830", "Primary Uniswap V4 token launcher, launches() registry & swapExactIn() router"],
+            ["MeridianV4Hook", "0xf993aF2dB3F7e8214615248BDF731c765e1440c0", "Dynamic anti-snipe fee & creator fee hook (permission bits 0x00C0)"],
+            ["Uniswap V4 PoolManager", "0x360e68faccca8ca495c1b759fd9eee466db9fb32", "Official Ink V4 PoolManager singleton (Swap events + extsload price)"],
+            ["Uniswap V4 UniversalRouter", "0x112908dac86e20e7241b0927479ea3bf935d1fa0", "Official Ink V4 UniversalRouter for standard V4 routing"],
+            ["Uniswap V4 Quoter", "0x8928074CA1b241D8Ec02815881c1Af11E8bC5219", "Off-chain quote simulation including dynamic hook fees"],
+            ["MeridianV3Factory (Legacy)", factoryAddr, "V3 launchpad factory for earlier Ink launches"],
+            ["WETH (Ink)", "0x4200000000000000000000000000000000000006", "Wrapped ETH (V4 native ETH pools use address(0))"],
+            ["USDC (Ink)", "0x2D270e6886d130D724215A266106e6832161EAEd", "Native USDC on Ink (6 decimals)"],
+            ["MRDN Token", "0xe7d95AF2A587407fCEfc732c8755c3A693bf37E6", "MERIDIAN protocol token"],
+          ].map(([label, addr, note]) => (
+            <ContractRow
+              key={label}
+              label={label}
+              addr={addr}
+              note={note}
+              chainId={chainId}
+              copied={copied}
+              copy={copy}
+            />
+          ))}
+        </div>
+
+        <SectionHeading id="int-launches">Indexing launches (Events &amp; Registry)</SectionHeading>
+        <p>
+          Subscribe to <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">TokenLaunchedV4</code>{" "}
+          on <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">MeridianV4Factory</code> for
+          real-time token discovery, or backfill the entire launch list with{" "}
+          <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">totalLaunches()</code> and{" "}
+          <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">launches(uint256 index)</code>.
+          Note: <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">quoteToken == address(0)</code>{" "}
+          means the pool is paired directly against <strong className="text-[#0B0D12]">Native ETH</strong>.
+        </p>
+        <CodeBlock
+          id="int-code-events"
+          label="Solidity ABI · MeridianV4Factory Events & View"
+          copied={copied}
+          copy={copy}
+          code={`event TokenLaunchedV4(
+  address indexed token,
+  address indexed quoteToken, // address(0) = Native ETH
+  bytes32 indexed poolId,
+  address creator,
+  string name,
+  string symbol,
+  uint256 totalSupply,
+  uint24 baseFee,             // hundredths of a bip (10000 = 1%)
+  bool antiSnipe,
+  bytes32 socialHash,
+  string socials              // JSON metadata string
+);
+
+event SwappedV4(
+  bytes32 indexed poolId,
+  address indexed trader,
+  bool zeroForOne,
+  int128 amount0Delta,
+  int128 amount1Delta
+);
+
+function totalLaunches() external view returns (uint256);
+function launches(uint256 index) external view returns (
+  address token,
+  address quoteToken,
+  bytes32 poolId,
+  address creator,
+  uint24 baseFee,
+  bool antiSnipe,
+  bytes32 socialHash,
+  string socials,
+  int24 tickLower,
+  int24 tickUpper,
+  uint128 liquidity,
+  uint64 launchedAt
+);`}
+        />
+
+        <SectionHeading id="int-poolkey">Reconstructing V4 PoolKey &amp; live price</SectionHeading>
+        <p>
+          Every V4 token launched on MERIDIAN uses the exact same deterministic{" "}
+          <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">PoolKey</code> fields:
+          sorted currencies (<code className="font-mono text-xs">currency0 &lt; currency1</code>, where Native ETH{" "}
+          <code className="font-mono text-xs">0x000…000</code> is always <code className="font-mono text-xs">currency0</code>),{" "}
+          <code className="font-mono text-xs">fee = 0x800000</code> (<code className="font-mono text-xs">DYNAMIC_FEE_FLAG</code>),{" "}
+          <code className="font-mono text-xs">tickSpacing = 60</code>, and{" "}
+          <code className="font-mono text-xs">hooks = 0xf993aF2dB3F7e8214615248BDF731c765e1440c0</code>.
+        </p>
+        <CodeBlock
+          id="int-code-viem"
+          label="TypeScript (viem) · Index Launches & Read Live V4 Spot Price"
+          copied={copied}
+          copy={copy}
+          code={`import { createPublicClient, encodeAbiParameters, http, keccak256, parseAbi } from "viem";
+
+const INK_RPC = "https://rpc-gel.inkonchain.com";
+const V4_FACTORY = "0x7Ad3869AfcDE3b400aB36Ff198f7479063e62830";
+const V4_HOOK    = "0xf993aF2dB3F7e8214615248BDF731c765e1440c0";
+const POOL_MGR   = "0x360e68faccca8ca495c1b759fd9eee466db9fb32";
+
+const client = createPublicClient({ transport: http(INK_RPC) });
+
+// 1. Build Uniswap V4 PoolKey for any MERIDIAN V4 launch
+export function buildPoolKey(token: \`0x\${string}\`, quoteToken: \`0x\${string}\`) {
+  const [currency0, currency1] =
+    token.toLowerCase() < quoteToken.toLowerCase()
+      ? [token, quoteToken]
+      : [quoteToken, token];
+  return { currency0, currency1, fee: 0x800000, tickSpacing: 60, hooks: V4_HOOK } as const;
+}
+
+// 2. Read live sqrtPriceX96 directly from PoolManager.extsload (POOLS_SLOT = 6)
+export async function readV4SqrtPriceX96(poolId: \`0x\${string}\`): Promise<bigint> {
+  const slot = keccak256(
+    encodeAbiParameters(
+      [{ type: "bytes32" }, { type: "uint256" }],
+      [poolId, 6n],
+    ),
+  );
+  const raw = await client.readContract({
+    address: POOL_MGR,
+    abi: parseAbi(["function extsload(bytes32 slot) view returns (bytes32)"]),
+    functionName: "extsload",
+    args: [slot],
+  });
+  return BigInt(raw) & ((1n << 160n) - 1n); // lower 160 bits = sqrtPriceX96
+}`}
+        />
+
+        <SectionHeading id="int-swaps">Indexing swaps &amp; routing execution</SectionHeading>
+        <ul className="list-disc pl-5 space-y-2">
+          <li>
+            <strong className="text-[#0B0D12]">Swap indexing</strong>: Subscribe to{" "}
+            <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">PoolManager.Swap(bytes32 indexed id, …)</code>{" "}
+            filtered by <code className="font-mono text-xs">poolId</code> to capture 100% of trades across every router
+            (MERIDIAN UI, UniversalRouter, and third-party aggregators).
+          </li>
+          <li>
+            <strong className="text-[#0B0D12]">Direct execution</strong>: Route swaps either through Uniswap V4{" "}
+            <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">UniversalRouter</code> or directly via{" "}
+            <code className="font-mono text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded">MeridianV4Factory.swapExactIn(key, zeroForOne, amountIn, minAmountOut)</code>{" "}
+            (pass <code className="font-mono text-xs">msg.value = amountIn</code> when buying with Native ETH).
+          </li>
+          <li>
+            <strong className="text-[#0B0D12]">Dynamic anti-snipe fee</strong>: When{" "}
+            <code className="font-mono text-xs">antiSnipe == true</code>,{" "}
+            <code className="font-mono text-xs">MeridianV4Hook.beforeSwap</code> decays the swap fee from 25% down to{" "}
+            <code className="font-mono text-xs">baseFee</code> over the first 60 seconds after launch. Use Uniswap V4{" "}
+            <code className="font-mono text-xs">Quoter</code> for exact live quotes.
+          </li>
+        </ul>
+
+        <SectionHeading id="int-metadata">Token metadata, identities &amp; support</SectionHeading>
+        <ul className="list-disc pl-5 space-y-2">
+          <li>
+            <strong className="text-[#0B0D12]">On-chain metadata</strong>: Each launched ERC-20 exposes standard{" "}
+            <code className="font-mono text-xs">name()</code>, <code className="font-mono text-xs">symbol()</code>,{" "}
+            <code className="font-mono text-xs">decimals()</code> (18), <code className="font-mono text-xs">totalSupply()</code>,{" "}
+            and <code className="font-mono text-xs">imageURI()</code>; social links live in the JSON{" "}
+            <code className="font-mono text-xs">socials</code> field on <code className="font-mono text-xs">LaunchRecordV4</code>.
+          </li>
+          <li>
+            <strong className="text-[#0B0D12]">Primary .ink names</strong>: Creator &amp; trader addresses resolve via{" "}
+            <code className="font-mono text-xs">@inknameservice/sdk</code> with standard address fallback.
+          </li>
+          <li>
+            <strong className="text-[#0B0D12]">Deep links &amp; integration support</strong>: Link users straight to{" "}
+            <code className="font-mono text-xs">https://meridianx.fun/tokens/&#123;tokenAddress&#125;</code>. Need a custom
+            webhook, subgraph help, or partner listing? Reach out at{" "}
+            <a href="mailto:team@meridianx.fun" className="text-emerald-700 font-semibold hover:underline">
+              team@meridianx.fun
+            </a>{" "}
+            or{" "}
+            <a
+              href="https://x.com/Meridianfun"
+              target="_blank"
+              rel="noreferrer"
+              className="text-emerald-700 font-semibold hover:underline"
+            >
+              @Meridianfun
+            </a>
+            .
+          </li>
+        </ul>
       </div>
     ),
   },
